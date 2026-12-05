@@ -1,0 +1,272 @@
+/**
+ * 云笺 · 全局样式
+ * 设计关键词：留白、青绿、纸张质感、轻量信息层级
+ */
+page {
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --surface-soft: #fbfbf8;
+  --primary: #2f6f5e;
+  --primary-deep: #24584a;
+  --primary-soft: #e8f1ec;
+  --accent: #c98255;
+  --text: #22302a;
+  --text-secondary: #5f7068;
+  --text-muted: #89968f;
+  --line: #e9eeea;
+  --danger: #bd554b;
+  --shadow: 0 12rpx 36rpx rgba(35, 67, 54, 0.07);
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+image,
+scroll-view,
+button,
+input,
+textarea {
+  box-sizing: border-box;
+}
+
+image {
+  display: block;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border-radius: 0;
+}
+
+button::after {
+  border: none;
+}
+
+button[disabled] {
+  opacity: 0.62;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  color: var(--text);
+}
+
+.safe-bottom {
+  height: calc(28rpx + env(safe-area-inset-bottom));
+}
+
+/* 按钮 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  padding: 0 40rpx;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #3d8670 0%, #2a6252 100%);
+  box-shadow: 0 14rpx 30rpx rgba(47, 111, 94, 0.2);
+}
+
+.btn-ghost {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.btn-outline {
+  color: var(--text-secondary);
+  border: 1rpx solid var(--line);
+  background: #ffffff;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: 18rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* 表单 */
+.form-card {
+  padding: 34rpx 30rpx;
+  border-radius: 28rpx;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.field {
+  margin-bottom: 38rpx;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.field-label {
+  color: var(--text);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.field-required {
+  margin-left: 6rpx;
+  color: var(--accent);
+}
+
+.field-counter {
+  color: var(--text-muted);
+  font-size: 22rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-hint {
+  margin-top: 10rpx;
+  color: var(--text-muted);
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.text-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 18rpx;
+  background: var(--surface-soft);
+  font-size: 29rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 360rpx;
+  padding: 24rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 18rpx;
+  background: var(--surface-soft);
+  font-size: 29rpx;
+  line-height: 1.8;
+}
+
+.input-placeholder {
+  color: #aab4ae;
+}
+
+/* 状态块 */
+.loading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  color: var(--text-muted);
+  font-size: 25rpx;
+}
+
+.spinner {
+  width: 42rpx;
+  height: 42rpx;
+  margin-bottom: 18rpx;
+  border: 4rpx solid #dce7e1;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 46rpx;
+  text-align: center;
+}
+
+.error-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 96rpx;
+  margin-bottom: 22rpx;
+  border-radius: 50%;
+  background: #f8eae7;
+  color: var(--danger);
+  font-size: 46rpx;
+  font-weight: 600;
+}
+
+.error-title {
+  color: var(--text);
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.error-desc {
+  margin-top: 10rpx;
+  color: var(--text-muted);
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.error-action {
+  margin-top: 28rpx;
+}
+
+/* 小提示圆点（多个页面复用） */
+.tip-dot {
+  flex: 0 0 auto;
+  width: 10rpx;
+  height: 10rpx;
+  margin: 12rpx 14rpx 0 0;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* 空状态容器 */
+.empty-wrap {
+  padding: 20rpx 0 60rpx;
+}
+

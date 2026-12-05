@@ -1,0 +1,69 @@
+<view class="my-posts-page">
+  <view class="manage-head">
+    <view class="manage-head-copy">
+      <text class="manage-kicker">MY ARTICLES</text>
+      <text class="manage-title">我的文章</text>
+      <text class="manage-desc">共 {{total}} 篇 · 只有你可以编辑和删除</text>
+    </view>
+    <button class="manage-write" bindtap="goPublish" hover-class="manage-write--pressed">
+      写一篇
+    </button>
+  </view>
+
+  <view class="manage-note">
+    <view class="tip-dot"></view>
+    <text>这里只展示当前微信用户发布的文章，所有修改和删除操作都会在云函数中再次校验作者身份。</text>
+  </view>
+
+  <view wx:if="{{loading && posts.length === 0}}" class="skeleton-list">
+    <view class="skeleton-card" wx:for="{{skeletonList}}" wx:key="*this">
+      <view class="skeleton-cover"></view>
+      <view class="skeleton-body">
+        <view class="skeleton-line skeleton-line--title"></view>
+        <view class="skeleton-line skeleton-line--wide"></view>
+        <view class="skeleton-meta"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{!loading && error}}" class="error-block">
+    <view class="error-mark">!</view>
+    <text class="error-title">暂时无法读取我的文章</text>
+    <text class="error-desc">{{error}}</text>
+    <button class="btn btn-ghost btn-small error-action" bindtap="onRetry">重新加载</button>
+  </view>
+
+  <view wx:elif="{{!loading && posts.length === 0}}" class="empty-wrap">
+    <empty-state
+      title="你还没有发布文章"
+      description="把最近的一次学习、一个想法，或者普通的一天写下来。"
+      action-text="去写第一篇"
+      show-action="{{true}}"
+      bind:action="goPublish"
+    />
+  </view>
+
+  <view wx:else class="post-list">
+    <post-card
+      wx:for="{{posts}}"
+      wx:key="_id"
+      post="{{item}}"
+      manage="{{true}}"
+      bind:edit="onEdit"
+      bind:delete="onDelete"
+    />
+  </view>
+
+  <view wx:if="{{loadingMore && posts.length > 0}}" class="loading-block loading-more">
+    <view class="spinner"></view>
+    <text>正在加载更多</text>
+  </view>
+
+  <view wx:if="{{!loading && !loadingMore && posts.length > 0 && !hasMore}}" class="list-end">
+    <view class="list-end-line"></view>
+    <text>这里是全部文章</text>
+    <view class="list-end-line"></view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

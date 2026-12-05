@@ -1,0 +1,10 @@
+{
+  "name": "toggleLike",
+  "version": "1.0.0",
+  "description": "点赞或取消点赞，并同步文章点赞数",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

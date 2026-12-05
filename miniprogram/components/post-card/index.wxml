@@ -1,0 +1,61 @@
+<view
+  class="post-card"
+  bindtap="onTap"
+  hover-class="post-card--pressed"
+  hover-stay-time="60"
+>
+  <view class="cover-box">
+    <image
+      wx:if="{{post.cover && !coverBroken}}"
+      class="cover"
+      src="{{post.coverUrl || post.cover}}"
+      mode="aspectFill"
+      lazy-load
+      binderror="onCoverError"
+    />
+    <view wx:else class="cover cover-placeholder topic-{{post.categoryKey}}">
+      <view class="ph-orbit ph-orbit-one"></view>
+      <view class="ph-orbit ph-orbit-two"></view>
+      <view class="ph-copy">
+        <text class="ph-word">{{post.category}}</text>
+        <text class="ph-sub">{{coverBroken ? '封面暂时无法加载' : 'YUN JIAN · NOTES'}}</text>
+      </view>
+    </view>
+    <view class="category-badge">{{post.category}}</view>
+  </view>
+
+  <view class="card-main">
+    <text class="post-title">{{post.title}}</text>
+    <text class="post-summary" wx:if="{{post.summaryText}}">{{post.summaryText}}</text>
+
+    <view class="meta-row">
+      <view class="author">
+        <view class="author-avatar">{{post.authorInitial}}</view>
+        <text class="author-name">{{post.authorName}}</text>
+      </view>
+      <view class="meta-dot"></view>
+      <text class="post-time">{{post.timeText}}</text>
+      <view class="stats">
+        <text class="stat-item">{{post.views}} 阅读</text>
+        <text class="stat-item">{{post.likes}} 赞</text>
+      </view>
+    </view>
+
+    <view wx:if="{{post.noteText}}" class="note-line">
+      <text class="note-heart">♥</text>
+      <text>{{post.noteText}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{manage}}" class="manage-row">
+    <button class="manage-btn" catchtap="onEdit" hover-class="manage-btn--pressed">
+      <text class="manage-icon">✎</text>
+      <text>编辑</text>
+    </button>
+    <view class="manage-divider"></view>
+    <button class="manage-btn manage-btn--danger" catchtap="onDelete" hover-class="manage-btn--pressed">
+      <text class="manage-icon">×</text>
+      <text>删除</text>
+    </button>
+  </view>
+</view>

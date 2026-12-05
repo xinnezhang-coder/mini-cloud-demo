@@ -1,0 +1,134 @@
+/* 自定义组件默认样式隔离，这里补齐局部变量与基础重置。 */
+.empty-state {
+  --primary: #2f6f5e;
+  --primary-soft: #e8f1ec;
+  --text: #22302a;
+  --text-muted: #89968f;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx 96rpx;
+  text-align: center;
+}
+
+view,
+text,
+button {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border-radius: 0;
+}
+
+button::after {
+  border: none;
+}
+
+.empty-art {
+  position: relative;
+  width: 230rpx;
+  height: 180rpx;
+  margin-bottom: 16rpx;
+}
+
+.art-sun {
+  position: absolute;
+  top: 10rpx;
+  right: 24rpx;
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 50%;
+  background: #f0dfc9;
+}
+
+.art-paper {
+  position: absolute;
+  top: 38rpx;
+  left: 38rpx;
+  width: 138rpx;
+  height: 112rpx;
+  padding: 30rpx 24rpx 0;
+  border: 1rpx solid #dce6df;
+  border-radius: 12rpx;
+  background: #ffffff;
+  box-shadow: 0 14rpx 28rpx rgba(35, 67, 54, 0.08);
+  transform: rotate(-5deg);
+}
+
+.art-line {
+  width: 62rpx;
+  height: 5rpx;
+  margin-bottom: 12rpx;
+  border-radius: 99rpx;
+  background: #dfe9e3;
+}
+
+.art-line--long {
+  width: 88rpx;
+  background: #9fc2b2;
+}
+
+.art-line--short {
+  width: 48rpx;
+}
+
+.art-leaf {
+  position: absolute;
+  right: 40rpx;
+  bottom: 22rpx;
+  width: 46rpx;
+  height: 76rpx;
+  border-radius: 46rpx 4rpx 46rpx 4rpx;
+  background: #d9e8df;
+  transform: rotate(30deg);
+}
+
+.art-shadow {
+  position: absolute;
+  left: 46rpx;
+  bottom: 8rpx;
+  width: 152rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: rgba(48, 80, 66, 0.07);
+}
+
+.empty-title {
+  color: var(--text);
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.empty-desc {
+  max-width: 500rpx;
+  margin-top: 12rpx;
+  color: var(--text-muted);
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.empty-action {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  margin-top: 28rpx;
+  padding: 0 30rpx;
+  border-radius: 999rpx;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.action-arrow {
+  margin-left: 10rpx;
+  font-size: 28rpx;
+}

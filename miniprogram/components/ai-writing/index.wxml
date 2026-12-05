@@ -1,0 +1,85 @@
+<view class="ai-writing">
+  <view class="ai-writing-head">
+    <view class="ai-badge">AI</view>
+    <view class="ai-head-copy">
+      <text class="ai-title">AI 写作助手</text>
+      <text class="ai-subtitle">从正文出发，生成后由你确认</text>
+    </view>
+  </view>
+
+  <view class="ai-toolbar">
+    <button
+      class="ai-action"
+      bindtap="onGenerateTitles"
+      disabled="{{busyType !== ''}}"
+    >
+      <text class="ai-action-mark">题</text>
+      <text>生成标题</text>
+    </button>
+    <button
+      class="ai-action"
+      bindtap="onGenerateSummary"
+      disabled="{{busyType !== ''}}"
+    >
+      <text class="ai-action-mark">摘</text>
+      <text>生成摘要</text>
+    </button>
+    <button
+      class="ai-action"
+      bindtap="onPolish"
+      disabled="{{busyType !== ''}}"
+    >
+      <text class="ai-action-mark">润</text>
+      <text>润色正文</text>
+    </button>
+  </view>
+
+  <view wx:if="{{busyType}}" class="ai-loading">
+    <view class="ai-spinner"></view>
+    <text>{{busyType === 'title' ? '正在读正文，生成 3 个标题…' : (busyType === 'summary' ? '正在提炼摘要…' : '正在润色正文…')}}</text>
+  </view>
+
+  <view wx:if="{{error}}" class="ai-error">
+    <text>{{error}}</text>
+    <text class="ai-error-hint">检查 FastAPI 是否启动，或查看 miniprogram/config/index.js 中的 AI 服务地址。</text>
+  </view>
+
+  <view wx:if="{{titles.length}}" class="ai-result">
+    <view class="ai-result-head">
+      <text class="ai-result-title">标题建议</text>
+      <text class="ai-clear" bindtap="clearTitles">清空</text>
+    </view>
+    <view wx:for="{{titles}}" wx:key="*this" class="ai-title-row">
+      <text class="ai-title-text">{{item}}</text>
+      <button class="ai-use" data-title="{{item}}" bindtap="onUseTitle">使用</button>
+    </view>
+  </view>
+
+  <view wx:if="{{summary}}" class="ai-result">
+    <view class="ai-result-head">
+      <text class="ai-result-title">摘要建议</text>
+      <text class="ai-clear" bindtap="clearSummary">清空</text>
+    </view>
+    <text class="ai-summary-text">{{summary}}</text>
+    <view class="ai-result-actions">
+      <button class="ai-use ai-use--wide" bindtap="onUseSummary">使用这段摘要</button>
+      <text class="ai-result-note">不会自动覆盖原有摘要</text>
+    </view>
+  </view>
+
+  <view wx:if="{{polished}}" class="ai-result">
+    <view class="ai-result-head">
+      <text class="ai-result-title">润色结果</text>
+      <text class="ai-clear" bindtap="clearPolish">清空</text>
+    </view>
+    <scroll-view class="ai-polish-scroll" scroll-y>
+      <text class="ai-polish-text">{{polished}}</text>
+    </scroll-view>
+    <view class="ai-result-actions">
+      <button class="ai-use ai-use--wide" bindtap="onApplyPolish">替换正文</button>
+      <text class="ai-result-note">替换前会再次确认</text>
+    </view>
+  </view>
+
+  <view class="ai-footnote">AI 结果仅作参考，点击“使用/替换”后才会写入当前表单。<text wx:if="{{mock}}" class="ai-mock">当前为本地模拟结果</text></view>
+</view>

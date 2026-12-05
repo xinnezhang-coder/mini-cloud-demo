@@ -1,0 +1,92 @@
+<view class="detail-page">
+  <view wx:if="{{loading}}" class="loading-block detail-loading">
+    <view class="spinner"></view>
+    <text>正在展开这篇文章</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-block detail-error">
+    <view class="error-mark">!</view>
+    <text class="error-title">没有找到这篇文章</text>
+    <text class="error-desc">{{error}}</text>
+    <button class="btn btn-ghost btn-small error-action" bindtap="goHome">返回首页</button>
+  </view>
+
+  <block wx:elif="{{post}}">
+    <view class="article-wrap">
+      <view class="article-head">
+        <view class="article-category" bindtap="goCategory">{{post.category}}</view>
+        <text class="article-title">{{post.title}}</text>
+        <view class="article-meta">
+          <view class="meta-avatar">{{post.authorInitial}}</view>
+          <view class="meta-copy">
+            <text class="meta-author">{{post.authorName}}</text>
+            <text class="meta-date">{{post.detailTimeText}}</text>
+          </view>
+          <view class="meta-stats">
+            <text>{{post.readingMinutes}} 分钟阅读</text>
+            <text>{{post.views}} 次浏览</text>
+          </view>
+        </view>
+      </view>
+
+      <image
+        wx:if="{{post.cover && !coverBroken}}"
+        class="article-cover"
+        src="{{post.coverUrl || post.cover}}"
+        mode="aspectFill"
+        lazy-load
+        binderror="onCoverError"
+      />
+      <view wx:elif="{{post.cover}}" class="article-cover article-cover--broken">
+        <text>封面暂时无法加载</text>
+      </view>
+
+      <view class="article-paper">
+        <text class="article-body" user-select>{{post.content}}</text>
+
+        <view class="article-end">
+          <view class="article-end-line"></view>
+          <text>END</text>
+          <view class="article-end-line"></view>
+        </view>
+      </view>
+
+      <view class="author-card">
+        <view class="author-avatar author-avatar--large">{{post.authorInitial}}</view>
+        <view class="author-info">
+          <text class="author-label">本文作者</text>
+          <text class="author-name">{{post.authorName}}</text>
+          <text class="author-desc">在云笺记录代码之外的思考与生活。</text>
+        </view>
+        <view class="author-seal">记</view>
+      </view>
+
+      <view class="article-tip">
+        <view class="tip-dot"></view>
+        <text>文字被认真写下，也值得被认真读完。</text>
+      </view>
+    </view>
+
+    <view class="action-dock">
+      <view class="dock-inner">
+        <view class="dock-views">{{post.views}} 阅读</view>
+        <view class="dock-actions">
+          <button
+            class="like-btn {{liked ? 'like-btn--active' : ''}}"
+            bindtap="toggleLike"
+            disabled="{{likeLoading}}"
+            hover-class="like-btn--pressed"
+          >
+            <text class="like-heart">{{liked ? '♥' : '♡'}}</text>
+            <text>{{likeLoading ? '处理中' : (liked ? '已赞' : '点赞')}}</text>
+            <text class="like-count">{{post.likes}}</text>
+          </button>
+          <button class="share-btn" open-type="share" hover-class="share-btn--pressed">
+            分享
+          </button>
+        </view>
+      </view>
+      <view class="dock-safe"></view>
+    </view>
+  </block>
+</view>

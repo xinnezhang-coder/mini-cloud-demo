@@ -1,0 +1,20 @@
+<view class="empty-state">
+  <view class="empty-art">
+    <view class="art-sun"></view>
+    <view class="art-paper">
+      <view class="art-line art-line--long"></view>
+      <view class="art-line art-line--short"></view>
+      <view class="art-line"></view>
+    </view>
+    <view class="art-leaf"></view>
+    <view class="art-shadow"></view>
+  </view>
+
+  <text class="empty-title">{{title}}</text>
+  <text class="empty-desc">{{description}}</text>
+
+  <button wx:if="{{showAction}}" class="empty-action" bindtap="onAction">
+    {{actionText}}
+    <text class="action-arrow">→</text>
+  </button>
+</view>

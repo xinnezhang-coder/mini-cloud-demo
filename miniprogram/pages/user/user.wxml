@@ -1,0 +1,176 @@
+<view class="user-page">
+  <view wx:if="{{loading}}" class="loading-block user-loading">
+    <view class="spinner"></view>
+    <text>正在读取你的资料</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-block user-error">
+    <view class="error-mark">!</view>
+    <text class="error-title">个人中心还没有准备好</text>
+    <text class="error-desc">{{error}}</text>
+    <button class="btn btn-ghost btn-small error-action" bindtap="loadProfile">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="profile-card">
+      <view class="profile-orbit profile-orbit--one"></view>
+      <view class="profile-orbit profile-orbit--two"></view>
+
+      <view class="profile-top">
+        <view class="avatar-frame">
+          <image
+            wx:if="{{user.avatarUrl}}"
+            class="profile-avatar"
+            src="{{user.avatarUrl}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="profile-avatar profile-avatar--initial">{{avatarInitial}}</view>
+        </view>
+
+        <view class="identity-tag">
+          <view class="identity-dot"></view>
+          <text>微信身份已连接</text>
+        </view>
+      </view>
+
+      <text class="profile-name">{{user.nickname || '微信用户'}}</text>
+      <text class="profile-bio">在代码与生活之间，留下一点自己的声音。</text>
+
+      <view class="profile-stats">
+        <view class="profile-stat">
+          <text class="profile-stat-number">{{stats.posts}}</text>
+          <text class="profile-stat-label">我的文章</text>
+        </view>
+        <view class="profile-stat-divider"></view>
+        <view class="profile-stat">
+          <text class="profile-stat-number">{{stats.likes}}</text>
+          <text class="profile-stat-label">我的点赞</text>
+        </view>
+        <button class="profile-edit" bindtap="openEditor">编辑资料</button>
+      </view>
+    </view>
+
+    <view wx:if="{{editing}}" class="profile-editor">
+      <view class="editor-title-row">
+        <text class="profile-editor-title">编辑个人资料</text>
+        <text class="profile-editor-hint">头像和昵称会显示在文章里</text>
+      </view>
+
+      <view class="avatar-editor-row">
+        <button
+          class="avatar-picker"
+          open-type="chooseAvatar"
+          bindchooseavatar="onChooseAvatar"
+          hover-class="avatar-picker--pressed"
+        >
+          <image
+            wx:if="{{draftAvatar}}"
+            class="avatar-picker-image"
+            src="{{draftAvatar}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="avatar-picker-image avatar-picker-initial">{{avatarInitial}}</view>
+          <view class="avatar-edit-badge">换</view>
+        </button>
+        <view class="avatar-editor-copy">
+          <text class="avatar-editor-title">个人头像</text>
+          <text class="avatar-editor-desc">点击左侧头像，从微信头像或相册选择</text>
+        </view>
+      </view>
+
+      <view class="nickname-field">
+        <text class="nickname-label">昵称</text>
+        <input
+          class="nickname-input"
+          type="nickname"
+          value="{{draftNickname}}"
+          maxlength="{{nicknameLimit}}"
+          placeholder="输入你的昵称"
+          placeholder-class="input-placeholder"
+          bindinput="onNicknameInput"
+          cursor-spacing="24"
+        />
+      </view>
+
+      <view class="profile-editor-actions">
+        <button class="btn btn-outline profile-editor-cancel" bindtap="closeEditor">取消</button>
+        <button
+          class="btn btn-primary profile-editor-save"
+          bindtap="saveProfile"
+          disabled="{{saving}}"
+        >
+          {{saving ? '保存中…' : '保存资料'}}
+        </button>
+      </view>
+    </view>
+
+    <view class="menu-card">
+      <view class="menu-item" data-url="/pages/my-posts/my-posts" bindtap="onMenuTap">
+        <view class="menu-icon menu-icon--post">文</view>
+        <view class="menu-copy">
+          <text class="menu-title">我的文章</text>
+          <text class="menu-desc">管理自己发布的文章</text>
+        </view>
+        <text class="menu-count">{{stats.posts}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-divider"></view>
+
+      <view class="menu-item" data-url="/pages/my-likes/my-likes" bindtap="onMenuTap">
+        <view class="menu-icon menu-icon--like">赞</view>
+        <view class="menu-copy">
+          <text class="menu-title">我的点赞</text>
+          <text class="menu-desc">回看赞过的文章</text>
+        </view>
+        <text class="menu-count">{{stats.likes}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-divider"></view>
+
+      <view
+        class="menu-item"
+        data-url="{{categoryUrl}}"
+        bindtap="onMenuTap"
+      >
+        <view class="menu-icon menu-icon--category">类</view>
+        <view class="menu-copy">
+          <text class="menu-title">分类浏览</text>
+          <text class="menu-desc">按主题找到想读的内容</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-divider"></view>
+
+      <view
+        class="menu-item"
+        data-url="/pages/ai-assistant/ai-assistant"
+        bindtap="onMenuTap"
+      >
+        <view class="menu-icon menu-icon--ai">AI</view>
+        <view class="menu-copy">
+          <text class="menu-title">AI 智能助手</text>
+          <text class="menu-desc">问一问文章该放哪个分类</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="identity-note">
+      <view class="identity-note-mark">✓</view>
+      <view class="identity-note-copy">
+        <text class="identity-note-title">无需账号密码</text>
+        <text class="identity-note-desc">身份由微信云开发自动识别，文章和点赞只属于当前微信用户。</text>
+      </view>
+    </view>
+
+    <view class="user-footer">
+      <text class="user-footer-brand">云笺</text>
+      <text class="user-footer-version">PERSONAL BLOG · 微信云开发</text>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </block>
+</view>

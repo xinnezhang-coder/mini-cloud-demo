@@ -1,0 +1,70 @@
+<view class="my-likes-page">
+  <view class="likes-head">
+    <view class="likes-heart-mark">♥</view>
+    <view class="likes-head-copy">
+      <text class="likes-kicker">MY LIKES</text>
+      <text class="likes-title">我赞过的文章</text>
+      <text class="likes-desc">共 {{total}} 篇 · 喜欢过的文字，会安静地留在这里</text>
+    </view>
+  </view>
+
+  <view class="likes-note">
+    <view class="tip-dot"></view>
+    <text>点赞记录保存在云数据库中。再次打开文章，可以取消点赞。</text>
+  </view>
+
+  <view wx:if="{{loading && posts.length === 0}}" class="skeleton-list">
+    <view class="skeleton-card" wx:for="{{skeletonList}}" wx:key="*this">
+      <view class="skeleton-cover"></view>
+      <view class="skeleton-body">
+        <view class="skeleton-line skeleton-line--title"></view>
+        <view class="skeleton-line skeleton-line--wide"></view>
+        <view class="skeleton-meta"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{!loading && error}}" class="error-block">
+    <view class="error-mark">!</view>
+    <text class="error-title">暂时无法读取点赞记录</text>
+    <text class="error-desc">{{error}}</text>
+    <button class="btn btn-ghost btn-small error-action" bindtap="onRetry">重新加载</button>
+  </view>
+
+  <view wx:elif="{{!loading && posts.length === 0 && total === 0}}" class="empty-wrap">
+    <empty-state
+      title="还没有赞过文章"
+      description="遇到喜欢的内容，点一下文章底部的小爱心，它就会出现在这里。"
+      action-text="去首页看看"
+      show-action="{{true}}"
+      bind:action="goHome"
+    />
+  </view>
+
+  <view wx:elif="{{!loading && posts.length === 0 && total > 0}}" class="empty-wrap">
+    <empty-state
+      title="{{hasMore ? '部分点赞记录已失效' : '点赞过的文章已不存在'}}"
+      description="{{hasMore ? '文章可能已经被删除，继续加载后面的点赞记录。' : '它们可能已经被作者删除，去首页看看新的文章吧。'}}"
+      action-text="{{hasMore ? '继续加载' : '去首页看看'}}"
+      show-action="{{true}}"
+      bind:action="onEmptyAction"
+    />
+  </view>
+
+  <view wx:else class="post-list">
+    <post-card wx:for="{{posts}}" wx:key="_id" post="{{item}}" />
+  </view>
+
+  <view wx:if="{{loadingMore}}" class="loading-block loading-more">
+    <view class="spinner"></view>
+    <text>正在加载更多</text>
+  </view>
+
+  <view wx:if="{{!loading && !loadingMore && posts.length > 0 && !hasMore}}" class="list-end">
+    <view class="list-end-line"></view>
+    <text>这里是全部点赞</text>
+    <view class="list-end-line"></view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

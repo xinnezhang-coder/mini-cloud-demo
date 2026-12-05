@@ -1,0 +1,149 @@
+.my-posts-page {
+  padding: 28rpx 32rpx 30rpx;
+}
+
+.manage-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8rpx 4rpx 0;
+}
+
+.manage-head-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.manage-kicker {
+  color: var(--primary);
+  font-size: 19rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.manage-title {
+  margin-top: 8rpx;
+  color: var(--text);
+  font-size: 46rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.manage-desc {
+  margin-top: 5rpx;
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.manage-write {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  margin-top: 18rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+.manage-write--pressed {
+  opacity: 0.78;
+}
+
+.manage-note {
+  display: flex;
+  align-items: flex-start;
+  margin: 24rpx 0 28rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 18rpx;
+  background: #f0f4ef;
+  color: var(--text-secondary);
+  font-size: 21rpx;
+  line-height: 1.65;
+}
+
+.post-list {
+  padding-bottom: 8rpx;
+}
+
+.loading-more {
+  padding: 26rpx 0 40rpx;
+}
+
+.list-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0 44rpx;
+  color: #a6b1ab;
+  font-size: 21rpx;
+}
+
+.list-end-line {
+  width: 40rpx;
+  height: 1rpx;
+  margin: 0 16rpx;
+  background: #dce4df;
+}
+
+.skeleton-list {
+  padding-top: 2rpx;
+}
+
+.skeleton-card {
+  margin-bottom: 28rpx;
+  overflow: hidden;
+  border-radius: 28rpx;
+  background: #ffffff;
+}
+
+.skeleton-cover {
+  height: 260rpx;
+  background: #edf1ee;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-body {
+  padding: 28rpx;
+}
+
+.skeleton-line {
+  height: 24rpx;
+  margin-bottom: 16rpx;
+  border-radius: 99rpx;
+  background: #edf1ee;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-line--title {
+  width: 68%;
+  height: 32rpx;
+}
+
+.skeleton-line--wide {
+  width: 92%;
+}
+
+.skeleton-meta {
+  width: 40%;
+  height: 22rpx;
+  margin-top: 24rpx;
+  border-radius: 99rpx;
+  background: #edf1ee;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}

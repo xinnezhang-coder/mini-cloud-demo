@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/publish/publish",
+    "pages/edit/edit",
+    "pages/category/category",
+    "pages/user/user",
+    "pages/my-posts/my-posts",
+    "pages/my-likes/my-likes",
+    "pages/ai-assistant/ai-assistant"
+  ],
+  "window": {
+    "backgroundColor": "#F6F7F4",
+    "backgroundColorTop": "#F6F7F4",
+    "backgroundColorBottom": "#F6F7F4",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F6F7F4",
+    "navigationBarTitleText": "云笺",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#8B9892",
+    "selectedColor": "#2F6F5E",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "发布",
+        "iconPath": "images/tab/publish.png",
+        "selectedIconPath": "images/tab/publish-active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "images/tab/user.png",
+        "selectedIconPath": "images/tab/user-active.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "post-card": "/components/post-card/index",
+    "empty-state": "/components/empty-state/index"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

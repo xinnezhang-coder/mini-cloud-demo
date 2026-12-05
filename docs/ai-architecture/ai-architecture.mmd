@@ -1,0 +1,17 @@
+flowchart LR
+    U[微信用户] --> MP[微信小程序]
+    MP --> W[发布页 + AI 写作组件]
+    MP --> A[AI 助手聊天页]
+    W -->|wx.request JSON| API[FastAPI AI-Backend]
+    A -->|wx.request JSON| API
+    API --> LLM[DeepSeek / OpenAI-compatible API]
+    API --> AGENT[AgentService + 会话]
+    AGENT -->|函数调用| TOOL[recommend_category]
+    TOOL -->|工具结果| AGENT
+    AGENT -->|第二轮回复| LLM
+    MP -->|原有业务调用| CLOUD[微信云开发 cloud1]
+    CLOUD --> DB[(posts / users / likes)]
+    CLOUD --> CF[7 个云函数]
+    CLOUD --> ST[云存储 covers / avatars]
+    API -.->|API Key 仅后端环境变量| ENV[.env / 环境变量]
+    API -.->|AI_MOCK=true| MOCK[本地模拟模式]

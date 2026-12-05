@@ -1,0 +1,167 @@
+<view class="publish-page edit-page">
+  <view wx:if="{{loading}}" class="loading-block edit-loading">
+    <view class="spinner"></view>
+    <text>正在读取文章</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-block edit-error">
+    <view class="error-mark">!</view>
+    <text class="error-title">无法编辑这篇文章</text>
+    <text class="error-desc">{{error}}</text>
+    <view class="edit-error-actions">
+      <button class="btn btn-ghost btn-small" bindtap="onRetry">重新加载</button>
+      <button class="btn btn-outline btn-small" bindtap="goBack">返回</button>
+    </view>
+  </view>
+
+  <view wx:else class="edit-content">
+    <view class="editor-head">
+      <text class="editor-kicker">EDIT / 修改记录</text>
+      <text class="editor-title">让文字更接近想法</text>
+      <text class="editor-desc">{{publishedText}}</text>
+    </view>
+
+    <ai-writing
+      id="aiWriting"
+      content="{{form.content}}"
+      bind:applytitle="onAiTitle"
+      bind:applysummary="onAiSummary"
+      bind:applycontent="onAiContent"
+    />
+
+    <view class="form-card">
+      <view class="field">
+        <view class="field-head">
+          <view>
+            <text class="field-label">文章标题</text>
+            <text class="field-required">*</text>
+          </view>
+          <text class="field-counter">{{titleCount}} / {{limits.title}}</text>
+        </view>
+        <input
+          class="text-input title-input"
+          value="{{form.title}}"
+          maxlength="{{limits.title}}"
+          placeholder="给这篇文章起一个名字"
+          placeholder-class="input-placeholder"
+          bindinput="onTitleInput"
+          cursor-spacing="24"
+        />
+      </view>
+
+      <view class="field">
+        <view class="field-head">
+          <view>
+            <text class="field-label">封面图片</text>
+            <text class="field-optional">选填</text>
+          </view>
+          <text class="field-counter">建议横图 · 5MB 以内</text>
+        </view>
+
+        <view wx:if="{{coverPreview}}" class="cover-preview" bindtap="chooseCover">
+          <image class="cover-image" src="{{coverPreview}}" mode="aspectFill" />
+          <view class="cover-mask">
+            <view class="cover-action" catchtap="chooseCover">更换封面</view>
+            <view class="cover-action cover-action--danger" catchtap="removeCover">移除</view>
+          </view>
+        </view>
+
+        <view wx:else class="cover-empty" bindtap="chooseCover">
+          <view class="cover-add">
+            <text class="cover-add-plus">+</text>
+          </view>
+          <view class="cover-empty-copy">
+            <text class="cover-empty-title">添加一张封面</text>
+            <text class="cover-empty-desc">可以从相册选择，也可以使用相机拍摄</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="field-head">
+          <view>
+            <text class="field-label">文章分类</text>
+            <text class="field-required">*</text>
+          </view>
+          <text class="field-counter">选择一个最接近的主题</text>
+        </view>
+
+        <view class="category-grid">
+          <view
+            wx:for="{{categories}}"
+            wx:key="name"
+            class="category-option {{form.category === item.name ? 'category-option--active' : ''}}"
+            data-category="{{item.name}}"
+            bindtap="onCategoryTap"
+          >
+            <view class="category-option-head">
+              <text class="category-option-name">{{item.name}}</text>
+              <view wx:if="{{form.category === item.name}}" class="category-check">✓</view>
+            </view>
+            <text class="category-option-hint">{{item.hint}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="field-head">
+          <view>
+            <text class="field-label">正文内容</text>
+            <text class="field-required">*</text>
+          </view>
+          <text class="field-counter">{{contentCount}} / {{limits.content}}</text>
+        </view>
+        <textarea
+          class="textarea content-textarea"
+          value="{{form.content}}"
+          maxlength="{{limits.content}}"
+          placeholder="从一个具体的瞬间、一个问题，或一段代码开始……"
+          placeholder-class="input-placeholder"
+          bindinput="onContentInput"
+          cursor-spacing="40"
+          show-confirm-bar="{{false}}"
+        ></textarea>
+      </view>
+
+      <view class="field field--last">
+        <view class="field-head">
+          <view>
+            <text class="field-label">文章摘要</text>
+            <text class="field-optional">选填</text>
+          </view>
+          <text class="field-counter">{{summaryCount}} / {{limits.summary}}</text>
+        </view>
+        <textarea
+          class="textarea summary-textarea"
+          value="{{form.summary}}"
+          maxlength="{{limits.summary}}"
+          placeholder="留空时自动截取正文开头"
+          placeholder-class="input-placeholder"
+          bindinput="onSummaryInput"
+          cursor-spacing="24"
+          show-confirm-bar="{{false}}"
+        ></textarea>
+      </view>
+    </view>
+
+    <button
+      class="btn btn-primary btn-block edit-save"
+      bindtap="onSave"
+      disabled="{{submitting || deleting}}"
+    >
+      {{submitting ? '正在保存…' : '保存修改'}}
+    </button>
+
+    <view class="edit-danger">
+      <view class="edit-danger-copy">
+        <text class="edit-danger-title">删除这篇文章</text>
+        <text class="edit-danger-desc">删除后无法恢复，关联的点赞也会一起清理。</text>
+      </view>
+      <button class="edit-delete-btn" bindtap="onDelete" disabled="{{submitting || deleting}}">
+        {{deleting ? '删除中…' : '删除'}}
+      </button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>

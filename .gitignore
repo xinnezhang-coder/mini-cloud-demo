@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+cloudfunctions/*/node_modules/
+miniprogram_npm/
+
+# 开发者工具本地配置
+project.private.config.json
+.DS_Store
+*.log
+
+# 原始 quickstart 模板备份（确认项目后可删除）
+_legacy_quickstart/
+
+# 临时文件
+*.tmp
+*.bak
+
+# AI 后端本地环境与密钥：禁止提交真实 Key
+AI-Backend/.venv/
+AI-Backend/.env
+AI-Backend/.env.*
+!AI-Backend/.env.example
+AI-Backend/**/__pycache__/
+AI-Backend/.pytest_cache/

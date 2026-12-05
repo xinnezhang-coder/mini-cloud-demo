@@ -1,0 +1,150 @@
+.my-likes-page {
+  padding: 28rpx 32rpx 30rpx;
+}
+
+.likes-head {
+  display: flex;
+  align-items: flex-start;
+  padding: 8rpx 4rpx 0;
+}
+
+.likes-heart-mark {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 78rpx;
+  height: 78rpx;
+  margin-top: 4rpx;
+  border-radius: 24rpx;
+  background: #f8ece4;
+  color: var(--accent);
+  font-size: 38rpx;
+  line-height: 1;
+}
+
+.likes-head-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  margin-left: 20rpx;
+}
+
+.likes-kicker {
+  color: var(--accent);
+  font-size: 19rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.likes-title {
+  margin-top: 5rpx;
+  color: var(--text);
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+.likes-desc {
+  margin-top: 4rpx;
+  color: var(--text-muted);
+  font-size: 21rpx;
+  line-height: 1.55;
+}
+
+.likes-note {
+  display: flex;
+  align-items: flex-start;
+  margin: 24rpx 0 28rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 18rpx;
+  background: #faf5ef;
+  color: #8f7a63;
+  font-size: 21rpx;
+  line-height: 1.65;
+}
+
+.likes-note .tip-dot {
+  background: var(--accent);
+}
+
+.post-list {
+  padding-bottom: 8rpx;
+}
+
+.loading-more {
+  padding: 26rpx 0 40rpx;
+}
+
+.list-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0 44rpx;
+  color: #a6b1ab;
+  font-size: 21rpx;
+}
+
+.list-end-line {
+  width: 40rpx;
+  height: 1rpx;
+  margin: 0 16rpx;
+  background: #dce4df;
+}
+
+.skeleton-list {
+  padding-top: 2rpx;
+}
+
+.skeleton-card {
+  margin-bottom: 28rpx;
+  overflow: hidden;
+  border-radius: 28rpx;
+  background: #ffffff;
+}
+
+.skeleton-cover {
+  height: 260rpx;
+  background: #edf1ee;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-body {
+  padding: 28rpx;
+}
+
+.skeleton-line {
+  height: 24rpx;
+  margin-bottom: 16rpx;
+  border-radius: 99rpx;
+  background: #edf1ee;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-line--title {
+  width: 68%;
+  height: 32rpx;
+}
+
+.skeleton-line--wide {
+  width: 92%;
+}
+
+.skeleton-meta {
+  width: 40%;
+  height: 22rpx;
+  margin-top: 24rpx;
+  border-radius: 99rpx;
+  background: #edf1ee;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}

@@ -1,0 +1,116 @@
+<view class="home-page">
+  <view class="hero-wrap">
+    <view class="hero">
+      <view class="hero-orbit hero-orbit--one"></view>
+      <view class="hero-orbit hero-orbit--two"></view>
+      <view class="hero-top">
+        <text class="hero-kicker">YUN JIAN · PERSONAL BLOG</text>
+        <text class="hero-issue">VOL. 01</text>
+      </view>
+      <view class="hero-title">
+        把日子，
+        <text class="hero-title-accent">写成文章。</text>
+      </view>
+      <view class="hero-desc">在代码与生活之间，留一页空白给自己。</view>
+      <view class="hero-footer">
+        <view class="hero-stat">
+          <text class="hero-stat-number">{{total}}</text>
+          <text class="hero-stat-label">篇记录</text>
+        </view>
+        <button class="hero-write" bindtap="goPublish" hover-class="hero-write--pressed">
+          <text>开始记录</text>
+          <text class="hero-write-arrow">→</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="category-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+    <view class="category-row">
+      <view
+        class="category-chip {{activeCategory === '' ? 'category-chip--active' : ''}}"
+        data-category=""
+        bindtap="onCategoryTap"
+      >
+        全部
+      </view>
+      <view
+        wx:for="{{categories}}"
+        wx:key="name"
+        class="category-chip {{activeCategory === item.name ? 'category-chip--active' : ''}}"
+        data-category="{{item.name}}"
+        bindtap="onCategoryTap"
+      >
+        {{item.name}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="feed">
+    <view class="feed-head">
+      <view class="feed-head-copy">
+        <text class="feed-title">{{activeCategory || '最近发布'}}</text>
+        <text class="feed-caption">
+          {{activeCategory ? '共 ' + total + ' 篇' : '按发布时间倒序 · 共 ' + total + ' 篇'}}
+        </text>
+      </view>
+      <view class="feed-head-actions">
+        <view class="feed-ai" bindtap="goAiAssistant" hover-class="feed-ai--pressed">
+          <view class="feed-ai-dot"></view>
+          <text>AI 助手</text>
+        </view>
+        <view class="feed-mark" bindtap="goCategory" hover-class="feed-mark--pressed">
+          <view class="feed-line"></view>
+          <text>分类浏览</text>
+          <text class="feed-arrow">→</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading && posts.length === 0}}" class="skeleton-list">
+      <view class="skeleton-card" wx:for="{{skeletonList}}" wx:key="*this">
+        <view class="skeleton-cover"></view>
+        <view class="skeleton-body">
+          <view class="skeleton-line skeleton-line--title"></view>
+          <view class="skeleton-line skeleton-line--wide"></view>
+          <view class="skeleton-line skeleton-line--short"></view>
+          <view class="skeleton-meta"></view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:elif="{{!loading && error}}" class="error-block">
+      <view class="error-mark">!</view>
+      <text class="error-title">暂时没有连接上云端</text>
+      <text class="error-desc">{{error}}</text>
+      <button class="btn btn-ghost btn-small error-action" bindtap="onRetry">重新加载</button>
+    </view>
+
+    <view wx:elif="{{!loading && posts.length === 0}}" class="empty-wrap">
+      <empty-state
+        title="{{activeCategory ? '这个分类还没有文章' : '博客还是空的'}}"
+        description="{{activeCategory ? '换个分类看看，或者写下这个分类的第一篇。' : '第一篇记录，往往是最好开始的地方。'}}"
+        action-text="去写一篇"
+        show-action="{{true}}"
+        bind:action="goPublish"
+      />
+    </view>
+
+    <view wx:else class="post-list">
+      <post-card wx:for="{{posts}}" wx:key="_id" post="{{item}}" />
+    </view>
+
+    <view wx:if="{{loadingMore && posts.length > 0}}" class="loading-block loading-more">
+      <view class="spinner"></view>
+      <text>正在加载更多</text>
+    </view>
+
+    <view wx:if="{{!loading && !loadingMore && posts.length > 0 && !hasMore}}" class="list-end">
+      <view class="list-end-line"></view>
+      <text>已经读到最后一篇了</text>
+      <view class="list-end-line"></view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

@@ -1,0 +1,10 @@
+{
+  "name": "getUserInfo",
+  "version": "1.0.0",
+  "description": "获取或初始化当前微信用户资料",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

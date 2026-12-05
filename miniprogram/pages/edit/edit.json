@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "编辑文章",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "ai-writing": "/components/ai-writing/index"
+  }
+}
